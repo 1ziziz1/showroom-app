@@ -1,0 +1,262 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-black: #1a1a1a;
+    --color-dark-gray: #2a2a2a;
+    --color-light-gray: #4a4a4a;
+    --color-primary: #0088cc;
+    --color-accent: #ff6b6b;
+    --color-white: #ffffff;
+}
+
+body {
+    background: linear-gradient(135deg, var(--color-black) 0%, var(--color-dark-gray) 100%);
+    color: var(--color-white);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.app-container {
+    max-width: 500px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+}
+
+/* Заголовок с логотипом */
+.header {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--color-light-gray);
+    margin-bottom: 20px;
+}
+
+.logo {
+    max-width: 150px;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Основной контент */
+.main-content {
+    flex: 1;
+}
+
+/* Категории */
+.categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.category-btn {
+    padding: 12px 16px;
+    background: var(--color-light-gray);
+    color: var(--color-white);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+    background: var(--color-primary);
+}
+
+.category-btn.active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+}
+
+/* Предложения */
+.offerings {
+    margin-bottom: 30px;
+}
+
+.offering-card {
+    background: var(--color-dark-gray);
+    border: 1px solid var(--color-light-gray);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.offering-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 136, 204, 0.2);
+}
+
+.offering-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: var(--color-primary);
+}
+
+.offering-card p {
+    font-size: 13px;
+    color: var(--color-light-gray);
+    margin-bottom: 12px;
+}
+
+.offering-card .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+.offering-card .btn-details {
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.offering-card .btn-details:active {
+    opacity: 0.8;
+    transform: scale(0.98);
+}
+
+/* Кнопки */
+.actions {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.btn-all-offers {
+    padding: 14px 28px;
+    background: var(--color-accent);
+    color: var(--color-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-all-offers:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+}
+
+/* Контакты */
+.footer {
+    border-top: 1px solid var(--color-light-gray);
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.footer h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--color-primary);
+}
+
+.contacts p {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--color-light-gray);
+}
+
+.contacts a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s;
+}
+
+.modal.show {
+    display: flex;
+    align-items: flex-end;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: var(--color-dark-gray);
+    width: 100%;
+    padding: 20px;
+    border-radius: 16px 16px 0 0;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+
+.modal-content h2 {
+    color: var(--color-primary);
+    margin-bottom: 16px;
+}
+
+.modal-content p {
+    color: var(--color-white);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--color-light-gray);
+    line-height: 1;
+}
+
+.close:hover {
+    color: var(--color-white);
+}
+
+/* Адаптивность */
+@media (max-width: 400px) {
+    .app-container {
+        padding: 12px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+}

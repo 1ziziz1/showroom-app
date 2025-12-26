@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Наша Витрина</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем Telegram Web App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Логотип -->
+        <header class="header">
+            <img src="https://via.placeholder.com/150?text=LOGO" alt="Логотип" class="logo">
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Вкладки категорий -->
+            <nav class="categories">
+                <button class="category-btn active" data-category="1">Категория 1</button>
+                <button class="category-btn" data-category="2">Категория 2</button>
+                <button class="category-btn" data-category="3">Категория 3</button>
+                <button class="category-btn" data-category="4">Категория 4</button>
+            </nav>
+
+            <!-- Основные предложения по категориям -->
+            <section class="offerings" id="offerings">
+                <!-- Сюда будут подставляться предложения через JavaScript -->
+            </section>
+
+            <!-- Кнопка "Все предложения" -->
+            <div class="actions">
+                <button class="btn-all-offers" id="allOffersBtn">Смотреть все предложения</button>
+            </div>
+        </main>
+
+        <!-- Контакты -->
+        <footer class="footer">
+            <h3>Наши контакты</h3>
+            <div class="contacts">
+                <p>📱 +7 (XXX) XXX-XX-XX</p>
+                <p>📧 email@example.com</p>
+                <p>🔗 <a href="https://example.com" target="_blank">Наш сайт</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно с полной информацией -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
